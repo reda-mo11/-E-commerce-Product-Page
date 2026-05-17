@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURUM — Luxury Timepieces</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✓</span>
+        <span id="toast-msg">Added to cart!</span>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">AURUM</div>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search timepieces...">
+            <button>&#128269;</button>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#">Collection</a></li>
+                <li><a href="#">New Arrivals</a></li>
+                <li><a href="#">Brands</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#" class="cart-link">&#128722; <span class="cart-count" id="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <span>Home</span> / <span>Collection</span> / <span class="active">Chronograph Elite</span>
+    </div>
+
+    <!-- Product Container -->
+    <div class="product-container">
+
+        <!-- Gallery -->
+        <div class="product-gallery">
+            <div class="main-image-wrapper">
+                <img id="main-image"
+                     src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/26/1542852/1.jpg?5491"
+                     alt="Luxury Watch">
+                <button class="wishlist-btn" id="wishlist-btn" onclick="toggleWishlist()" title="Add to Wishlist">&#9825;</button>
+            </div>
+
+            <div class="thumbnails">
+                <img onclick="changeImage(this, 'https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/26/1542852/1.jpg?5491')"
+                     src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/26/1542852/1.jpg?5491"
+                     alt="View 1" class="active-thumb">
+                <img onclick="changeImage(this, 'https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/26/1542852/2.jpg?5491')"
+                     src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/26/1542852/2.jpg?5491"
+                     alt="View 2">
+                <img onclick="changeImage(this, 'https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/26/1542852/5.jpg?5491')"
+                     src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/26/1542852/5.jpg?5491"
+                     alt="View 3">
+                <img onclick="changeImage(this, 'https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/26/1542852/7.jpg?5491')"
+                     src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/26/1542852/7.jpg?5491"
+                     alt="View 4">
+            </div>
+        </div>
+
+        <!-- Details -->
+        <div class="product-details">
+            <p class="brand">PRESTIGE TIME CO.</p>
+            <h1>Chronograph Elite</h1>
+
+            <div class="ratings">
+                <div class="stars">
+                    <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+                </div>
+                <p>4.8 <span class="review-count">(256 reviews)</span></p>
+            </div>
+
+            <div class="price">
+                <span class="current-price">$499.99</span>
+                <span class="old-price">$799.99</span>
+                <span class="badge-discount">38% OFF</span>
+            </div>
+
+            <p class="description">
+                A masterpiece of Swiss engineering — this chronograph combines rose-gold precision with a carbon-fiber bezel.
+                Sapphire crystal glass, 100m water resistance, and 72-hour power reserve. Worn by those who value time above all.
+            </p>
+
+            <!-- Color Selector (NEW FEATURE) -->
+            <div class="option-group">
+                <label>Strap Color: <strong id="selected-color">Rose Gold</strong></label>
+                <div class="color-options">
+                    <button class="color-btn active" data-color="Rose Gold" style="background:#b76e79" onclick="selectColor(this)"></button>
+                    <button class="color-btn" data-color="Midnight Black" style="background:#1a1a1a" onclick="selectColor(this)"></button>
+                    <button class="color-btn" data-color="Silver Frost" style="background:#c0c0c0" onclick="selectColor(this)"></button>
+                    <button class="color-btn" data-color="Deep Navy" style="background:#1e293b" onclick="selectColor(this)"></button>
+                </div>
+            </div>
+
+            <!-- Quantity Selector -->
+            <div class="option-group">
+                <label>Quantity:</label>
+                <div class="quantity-selector">
+                    <button onclick="decreaseQuantity()">&#8722;</button>
+                    <input type="number" id="quantity" value="1" min="1" readonly>
+                    <button onclick="increaseQuantity()">&#43;</button>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="add-to-cart" onclick="addToCart()">Add to Bag</button>
+                <button class="buy-now-btn" onclick="showToast('Redirecting to checkout...')">Buy Now</button>
+            </div>
+
+            <!-- Feature Pills (NEW) -->
+            <div class="feature-pills">
+                <span>&#128666; Free Shipping</span>
+                <span>&#128274; 2-Year Warranty</span>
+                <span>&#8634; Easy Returns</span>
+            </div>
+
+            <!-- Promotional Section -->
+            <div class="promotion">
+                <div class="promo-icon">&#127381;</div>
+                <div class="promo-text">
+                    <h3>Limited-Time Offer!</h3>
+                    <p>Get an extra 10% off with your first order when you join our newsletter.</p>
+                </div>
+                <button class="promo-btn" onclick="showToast('Welcome! Check your email.')">Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-logo">AURUM</p>
+        <p class="footer-tagline">Crafted for those who master time.</p>
+        <p class="footer-copy">&copy; 2024 Aurum Timepieces. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
